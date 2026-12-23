@@ -15,6 +15,16 @@ import { Button } from "../../components/ui";
 
 const HOUR_HEIGHT = 58;
 const HOURS = Array.from({ length: 24 }, (_, index) => index);
+const CATEGORY_SURFACES: Record<string, string> = {
+  "#4052b5": "var(--accent-surface)",
+  "#506977": "var(--personal-surface)",
+  "#80647e": "var(--project-surface)",
+};
+
+function eventSurface(color: string) {
+  return CATEGORY_SURFACES[color.toLowerCase()] ??
+    `color-mix(in srgb, ${color} 9%, white)`;
+}
 
 interface PositionedEvent {
   item: Item;
@@ -202,7 +212,7 @@ export function Calendar({
                   className="all-day-event"
                   style={{
                     color: color(item),
-                    backgroundColor: `${color(item)}1a`,
+                    backgroundColor: eventSurface(color(item)),
                   }}
                   onClick={() => onEdit(item)}
                 >
@@ -212,7 +222,12 @@ export function Calendar({
           </div>
         ))}
       </div>
-      <div className="calendar-scroll" ref={scrollRef}>
+      <div
+        className="calendar-scroll"
+        ref={scrollRef}
+        tabIndex={0}
+        aria-label="시간별 일정"
+      >
         <div
           className="calendar-grid calendar-time-grid"
           style={{
@@ -259,12 +274,16 @@ export function Calendar({
                   const eventColor = color(item);
                   const height = Math.max(
                     23,
-                    ((end - start) / 60) * HOUR_HEIGHT - 3,
+                    ((end - start) / 60) * HOUR_HEIGHT - 4,
                   );
+                  const short = height < 36;
+                  const focused =
+                    focusTime === item.startTime &&
+                    dateKey(day) === dateKey(selected);
                   return (
                     <button
                       key={item.id}
-                      className={`calendar-event ${height < 36 ? "short-event" : ""}`}
+                      className={`calendar-event ${short ? "short-event" : ""}`}
                       title={`${item.title} ${item.startTime} – ${item.endTime}`}
                       onClick={() => onEdit(item)}
                       style={{
@@ -272,7 +291,7 @@ export function Calendar({
                         height,
                         left: `calc(${(column / columns) * 100}% + 3px)`,
                         width: `calc(${100 / columns}% - 6px)`,
-                        backgroundColor: `${eventColor}1a`,
+                        backgroundColor: eventSurface(eventColor),
                         borderLeftColor: eventColor,
                       }}
                     >
@@ -280,9 +299,12 @@ export function Calendar({
                         {item.title}
                         {item.recurrence !== "none" && <Repeat2 size={11} />}
                       </span>
-                      <small style={{ color: eventColor }}>
+                      <small style={{ color: short ? "var(--text)" : eventColor }}>
+                        {short && "· "}
                         {item.startTime}
-                        {height >= 80 ? ` – ${item.endTime}` : ""}
+                        {!short && (focused || mode === "day")
+                          ? ` – ${item.endTime}`
+                          : ""}
                       </small>
                     </button>
                   );

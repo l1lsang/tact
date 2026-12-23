@@ -17,6 +17,8 @@
   --muted: #6e717c;
   --accent: #4052b5;
   --accent-surface: #eef0fa;
+  --personal-surface: #f0f2f4;
+  --project-surface: #f3eff3;
 }
 
 * {
@@ -92,6 +94,12 @@ h3 {
 svg {
   flex-shrink: 0;
   vertical-align: middle;
+}
+.figma-icon {
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+  user-select: none;
 }
 kbd {
   font: inherit;
@@ -170,7 +178,7 @@ kbd {
 }
 .category {
   display: inline-flex;
-  gap: 7px;
+  gap: 6px;
   align-items: center;
   color: var(--muted);
   font-size: 11px;
@@ -232,13 +240,15 @@ kbd {
 .window-controls {
   display: flex;
   height: 100%;
+  margin-right: 72px;
 }
 .window-controls button {
-  width: 42px;
+  width: 31px;
   height: 100%;
   display: grid;
   place-items: center;
   color: var(--muted);
+  font-size: 14px;
 }
 .window-controls button:hover {
   background: #e5e5e8;
@@ -299,19 +309,15 @@ kbd {
 .sidebar-action:hover {
   border-color: #cdd0d9;
 }
-.sidebar-action svg {
-  color: var(--text);
-  stroke-width: 2.5;
-}
 .sidebar-action kbd {
   margin-left: auto;
-  padding-right: 12px;
+  padding-right: 19px;
 }
 .capture-shortcut .accent {
   font-weight: 500;
 }
 .capture-shortcut kbd {
-  padding-right: 5px;
+  padding-right: 26px;
 }
 .sidebar-section {
   margin-top: 13px;
@@ -349,7 +355,9 @@ kbd {
 }
 .nav-item small {
   font-size: 11px;
-  padding-right: 21px;
+  font-weight: 400;
+  color: var(--muted);
+  padding-right: 23px;
 }
 .nav-item:hover {
   background: #eaeaec;
@@ -365,6 +373,7 @@ kbd {
   border: 1px solid var(--border);
   border-radius: 2px;
   display: inline-grid;
+  flex-shrink: 0;
   place-items: center;
   font-size: 9px;
   background: white;
@@ -409,7 +418,10 @@ kbd {
   border-bottom: 1px solid var(--border);
 }
 .page-heading h1 {
-  margin-bottom: 3px;
+  margin-bottom: 2px;
+}
+.page-heading > div {
+  min-height: 60px;
 }
 .page-heading p,
 .calendar-toolbar p {
@@ -488,7 +500,8 @@ kbd {
 .schedule-summary {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+  min-height: 39px;
   gap: 2px;
   min-width: 0;
 }
@@ -525,8 +538,8 @@ kbd {
 .task-grid {
   display: grid;
   grid-template-columns:
-    minmax(0, 2.45fr) minmax(80px, 1fr) minmax(70px, 1fr)
-    minmax(46px, 1.2fr);
+    minmax(0, 318fr) minmax(80px, 130fr) minmax(70px, 130fr)
+    minmax(46px, 173fr);
   gap: 12px;
   align-items: center;
 }
@@ -545,8 +558,21 @@ kbd {
 .task-name {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   min-width: 0;
+}
+.task-name input[type="checkbox"] {
+  appearance: none;
+  background: url("./assets/figma/checkbox.svg") no-repeat center;
+  border: 0;
+  border-radius: 4px;
+}
+.task-name input[type="checkbox"]:checked {
+  background-image: url("./assets/figma/checkbox-checked.svg");
+}
+.task-name input[type="checkbox"]:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 .task-title {
   text-align: left;
@@ -605,7 +631,7 @@ kbd {
   flex: 1;
 }
 .chat-header .icon-button {
-  margin-right: 28px;
+  margin-right: 32px;
 }
 .chat-history {
   flex: 1;
@@ -618,19 +644,25 @@ kbd {
   gap: 17px;
 }
 .conversation-date {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: min(34.6%, 126px);
+  height: 24px;
+  flex-shrink: 0;
   font-size: 11px;
   color: var(--muted);
-  margin: 4px 0 5px;
 }
 .user-bubble {
   padding: 10px;
   margin-left: 34px;
+  margin-block: 1px;
   min-height: 58px;
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   background: var(--accent-surface);
-  border-radius: 5px;
+  border-radius: 6px;
   line-height: 1.5;
   font-size: 13px;
   overflow-wrap: anywhere;
@@ -638,6 +670,7 @@ kbd {
 }
 .assistant-reply {
   min-height: 61px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -646,7 +679,7 @@ kbd {
 .assistant-reply > div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   height: 22px;
 }
 .assistant-reply strong {
@@ -686,12 +719,13 @@ kbd {
   font-size: 12px;
 }
 .draft-card {
-  padding: 14px;
+  padding: 13px;
   border: 1px solid var(--border);
   background: var(--paper);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   min-height: 210px;
 }
 .draft-header {
@@ -699,7 +733,7 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  height: 32px;
+  min-height: 33px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 10px;
@@ -718,15 +752,17 @@ kbd {
 .draft-card h3 {
   font-size: 17px;
   font-weight: 500;
+  line-height: 20px;
   overflow-wrap: anywhere;
 }
 .draft-details {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
+  grid-auto-rows: minmax(25px, auto);
   column-gap: 12px;
-  row-gap: 14px;
+  row-gap: 10px;
   align-items: center;
-  margin: 13px 0 0;
+  margin: 10px 0 0;
 }
 .draft-details dt {
   font-size: 12px;
@@ -745,6 +781,9 @@ kbd {
 .draft-actions {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
+  min-height: 36px;
+  align-items: center;
 }
 .draft-actions .button-primary {
   min-width: 100px;
@@ -764,7 +803,8 @@ kbd {
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
+  min-height: 0;
 }
 .composer-input {
   display: flex;
@@ -781,6 +821,8 @@ kbd {
   line-height: 1.4;
   resize: none;
   flex: 1;
+  min-height: 0;
+  scrollbar-width: none;
   padding: 0;
   width: 100%;
   font-size: 13px;
@@ -794,18 +836,22 @@ kbd {
   align-items: center;
   gap: 8px;
   justify-content: space-between;
+  flex: 0 0 27px;
 }
 .composer-input > div span {
   font-size: 10px;
   color: var(--muted);
 }
 .composer-input .button {
-  height: 27px;
-  min-height: 27px;
+  height: 34px;
+  min-height: 34px;
+  min-width: 58px;
+  margin-right: 43px;
   padding: 0 16px;
 }
 .chat-composer > p {
   font-size: 10px;
+  line-height: 12px;
   color: var(--muted);
 }
 
@@ -823,12 +869,15 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex: 0 0 70px;
+  flex: 0 0 71px;
   border-bottom: 1px solid var(--border);
 }
 .calendar-toolbar h1 {
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   white-space: nowrap;
+}
+.calendar-toolbar > div:first-child {
+  min-height: 58px;
 }
 .calendar-actions {
   display: flex;
@@ -865,9 +914,11 @@ kbd {
 .day-heading {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-direction: column;
   gap: 3px;
+  padding-top: 8px;
+  line-height: normal;
 }
 .day-heading:hover {
   background: var(--workspace);
@@ -886,7 +937,7 @@ kbd {
   color: var(--accent);
 }
 .all-day-row {
-  min-height: 36px;
+  min-height: 37px;
   border-bottom: 1px solid var(--border);
   align-items: center;
 }
@@ -917,7 +968,7 @@ kbd {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 .calendar-time-grid {
   min-height: 1392px;
@@ -952,7 +1003,7 @@ kbd {
 .calendar-event {
   position: absolute;
   text-align: left;
-  padding: 7px 11px;
+  padding: 7px 13px;
   border-radius: 3px;
   border-left: 3px solid;
   overflow: hidden;
@@ -961,6 +1012,7 @@ kbd {
   align-items: flex-start;
   gap: 2px;
   font-size: 12px;
+  line-height: normal;
   z-index: 1;
 }
 .calendar-event:hover {
@@ -990,6 +1042,7 @@ kbd {
 .calendar-event.short-event > span {
   font-size: 10px;
   width: auto;
+  font-weight: 400;
 }
 .calendar-event.short-event small {
   font-size: 10px;
@@ -1009,7 +1062,7 @@ kbd {
 .escape-button {
   font-size: 11px;
   color: var(--muted);
-  margin-right: 78px;
+  margin-right: 48px;
 }
 .capture-content {
   flex: 1;
@@ -1048,6 +1101,8 @@ kbd {
   margin-right: 83px;
 }
 .draft-card-compact {
+  padding: 14px;
+  border-radius: 5px;
   background: var(--workspace);
   flex: 0 0 auto;
   min-height: 207px;
@@ -1055,7 +1110,7 @@ kbd {
 .draft-card-compact .draft-header {
   border-bottom: 0;
   padding-bottom: 0;
-  height: 24px;
+  min-height: 24px;
   margin-bottom: 12px;
 }
 .draft-card-compact .draft-header button {
@@ -1063,11 +1118,13 @@ kbd {
 }
 .draft-card-compact h3 {
   font-size: 20px;
+  line-height: 24px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 .draft-card-compact .draft-details {
   grid-template-columns: 76px minmax(0, 1fr);
+  grid-auto-rows: minmax(22px, auto);
   row-gap: 12px;
   margin-top: 12px;
 }
@@ -1298,14 +1355,17 @@ kbd {
   gap: 12px;
   width: min(364px, calc(100% - 48px));
   min-height: 58px;
-  padding: 9px 12px;
+  padding: 9px 12px 9px 14px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: white;
   box-shadow: 0 1px 9px #1d202809;
 }
-.toast > svg {
+.toast-check {
   color: var(--accent);
+  font-size: 17px;
+  font-weight: 500;
+  flex-shrink: 0;
 }
 .toast > div {
   min-width: 0;
@@ -1325,13 +1385,23 @@ kbd {
 }
 
 @media (max-width: 1200px) {
+  .window-controls {
+    margin-right: 24px;
+  }
   .sidebar {
     width: 188px;
     flex-basis: 188px;
   }
+  .sidebar-action kbd,
+  .capture-shortcut kbd {
+    padding-right: 5px;
+  }
   .chat-panel {
     width: 340px;
     flex-basis: 340px;
+  }
+  .composer-input .button {
+    margin-right: 10px;
   }
   .calendar-actions {
     padding-right: 0;

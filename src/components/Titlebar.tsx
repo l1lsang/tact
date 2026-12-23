@@ -1,6 +1,6 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "@tauri-apps/api/core";
-import { Minus, Square, X } from "lucide-react";
+import brandIcon from "../assets/figma/brand-18.svg";
 
 export function Titlebar({
   capture = false,
@@ -15,7 +15,13 @@ export function Titlebar({
       className={`titlebar ${capture ? "compact-titlebar" : ""}`}
       data-tauri-drag-region
     >
-      <strong data-tauri-drag-region>tact</strong>
+      <img
+        className="figma-icon"
+        src={brandIcon}
+        alt=""
+        data-tauri-drag-region
+      />
+      <strong data-tauri-drag-region>Tact</strong>
       {!capture && (
         <span className="titlebar-slash" data-tauri-drag-region>
           /
@@ -32,20 +38,20 @@ export function Titlebar({
       ) : (
         <div className="window-controls">
           <button aria-label="최소화" onClick={() => void window?.minimize()}>
-            <Minus size={14} />
+            −
           </button>
           <button
             aria-label="최대화 또는 복원"
             onClick={() => void window?.toggleMaximize()}
           >
-            <Square size={12} />
+            □
           </button>
           <button
             aria-label="트레이로 숨기기"
             className="window-close"
             onClick={() => void window?.hide()}
           >
-            <X size={14} />
+            ×
           </button>
         </div>
       )}

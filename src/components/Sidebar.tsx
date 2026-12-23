@@ -1,11 +1,9 @@
-import {
-  Search,
-  SquareCheckBig,
-  Inbox,
-  MessageCircle,
-  Settings,
-  Plus,
-} from "lucide-react";
+import { Plus } from "lucide-react";
+import searchIcon from "../assets/figma/search.svg";
+import checkSquareIcon from "../assets/figma/check-square.svg";
+import inboxIcon from "../assets/figma/inbox.svg";
+import messageCircleIcon from "../assets/figma/message-circle.svg";
+import settingsIcon from "../assets/figma/settings.svg";
 import type { List } from "../types";
 
 export type Page = "today" | "inbox" | "calendar" | "tasks" | `list:${number}`;
@@ -30,13 +28,13 @@ export function Sidebar(props: Props) {
     {
       id: "today" as const,
       name: "오늘",
-      icon: <SquareCheckBig size={16} />,
+      icon: <img className="figma-icon" src={checkSquareIcon} alt="" />,
       count: props.todayCount,
     },
     {
       id: "inbox" as const,
       name: "인박스",
-      icon: <Inbox size={16} />,
+      icon: <img className="figma-icon" src={inboxIcon} alt="" />,
       count: props.inboxCount,
     },
     {
@@ -47,13 +45,13 @@ export function Sidebar(props: Props) {
     {
       id: "tasks" as const,
       name: "모든 할 일",
-      icon: <SquareCheckBig size={16} />,
+      icon: <img className="figma-icon" src={checkSquareIcon} alt="" />,
     },
   ];
   return (
     <aside className="sidebar">
       <button className="sidebar-action" onClick={props.onSearch}>
-        <Search size={15} />
+        <img className="figma-icon" src={searchIcon} alt="" />
         <span>검색</span>
         <kbd>Ctrl K</kbd>
       </button>
@@ -83,7 +81,7 @@ export function Sidebar(props: Props) {
           aria-pressed={props.chatOpen}
           onClick={props.onChat}
         >
-          <MessageCircle size={16} />
+          <img className="figma-icon" src={messageCircleIcon} alt="" />
           <span>일정 채팅</span>
         </button>
       </nav>
@@ -113,7 +111,7 @@ export function Sidebar(props: Props) {
       <div className="flex-spacer" />
       <div className="sidebar-bottom">
         <button className="nav-item" onClick={props.onSettings}>
-          <Settings size={16} />
+          <img className="figma-icon" src={settingsIcon} alt="" />
           <span>설정</span>
         </button>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { MessageCircle, X } from "lucide-react";
+import brandIcon from "../../assets/figma/brand-14.svg";
+import messageCircleIcon from "../../assets/figma/message-circle-header.svg";
 import type { Draft, Item, List } from "../../types";
 import { api, errorMessage } from "../../lib/api";
 import { useWorkspace } from "../../stores/workspace";
@@ -119,14 +120,14 @@ export function Chat({
       aria-label="일정 채팅"
     >
       <header className="chat-header">
-        <MessageCircle size={18} />
+        <img className="figma-icon" src={messageCircleIcon} alt="" />
         <h2>일정 채팅</h2>
         <button
           className="icon-button"
           aria-label="채팅 닫기"
           onClick={onClose}
         >
-          <X size={16} />
+          ×
         </button>
       </header>
       <div className="chat-history" ref={history}>
@@ -155,7 +156,8 @@ export function Chat({
           ) : (
             <article className="assistant-reply" key={message.id}>
               <div>
-                <strong>tact</strong>
+                <img className="figma-icon" src={brandIcon} alt="" />
+                <strong>Tact</strong>
                 <small>{message.time}</small>
               </div>
               <p>{message.text}</p>

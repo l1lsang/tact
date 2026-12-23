@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { listen } from "@tauri-apps/api/event";
-import { Check, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useWorkspace, useWorkspaceSync } from "./stores/workspace";
 import { api, errorMessage } from "./lib/api";
-import { fromDateKey, formatDate, useToday } from "./lib/dates";
+import { fromDateKey, useToday } from "./lib/dates";
 import type { Draft, Item, Settings } from "./types";
 import { Titlebar } from "./components/Titlebar";
 import { Sidebar, type Page } from "./components/Sidebar";
@@ -305,16 +305,21 @@ function MainApp() {
       )}
       {toast && (
         <div className="toast" role="status">
-          <Check size={16} />
+          <span className="toast-check" aria-hidden="true">✓</span>
           <div>
             <strong>
               {toast.title} {toast.kind === "event" ? "일정이" : "할 일이"}{" "}
               추가되었습니다.
             </strong>
             <small>
-              {toast.date ? formatDate(toast.date) : "인박스"}
+              {toast.date
+                ? fromDateKey(toast.date).toLocaleDateString("ko-KR", {
+                    month: "long",
+                    day: "numeric",
+                  })
+                : "인박스"}
               {toast.startTime &&
-                ` · ${toast.startTime}${toast.endTime ? ` – ${toast.endTime}` : ""}`}
+                ` · ${toast.startTime}${toast.endTime ? `–${toast.endTime}` : ""}`}
             </small>
           </div>
           <button

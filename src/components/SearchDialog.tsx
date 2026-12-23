@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
+import searchIcon from "../assets/figma/search.svg";
 import type { Item, List } from "../types";
 import { deadline } from "../lib/dates";
 import { Category, Modal } from "./ui";
@@ -35,7 +35,7 @@ export function SearchDialog({
         }}
       >
         <div className="search-input">
-          <Search size={16} />
+          <img className="figma-icon" src={searchIcon} alt="" />
           <input
             autoFocus
             value={query}
